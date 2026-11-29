@@ -1,9 +1,9 @@
 schema_version: 1
 
 context:
-  file_version: "8312"
+  file_version: "8318"
   version: ${{ file_version[0] + "." + file_version[1:] }}
-  build: 7
+  build: 0
 
 package:
   name: pythia8
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://gitlab.com/Pythia8/releases/-/archive/pythia${{ file_version }}/releases-pythia${{ file_version }}.tar.gz
-  sha256: c1a33aa5fa15e6b70d7946ce6d237246842887ec84ea0b35dfc2535c868a2770
+  sha256: a7fe2c2343b911376b1590b71a0125dd562aac267daa5c75d61cf6f7a77fe515
 
 build:
   # Prioritize builds with a higher microarch level.
@@ -41,16 +41,20 @@ requirements:
     - pybind11
     - lhapdf
     - fastjet-cxx
+    - fastjet-cxx-devel
     - hepmc2
     - hepmc3
     # zlib controlled through https://github.com/conda-forge/conda-forge-pinning-feedstock/
     - zlib
   run:
     - python
+    - fastjet-cxx-devel
     # zlib needed to be compatible with cxx-compiler
     - zlib
   run_exports:
-    - pythia8 >=${{ version }},<${{ file_version[0] }}.${{ (file_version[1] | int) + 1 }}00.0a0
+    # Every 8.3xx release can break the ABI and libpythia8.so has no
+    # versioned SONAME, so pin to the release that was built against.
+    - ${{ pin_subpackage('pythia8', upper_bound='x.x') }}
 
 tests:
   - package_contents:
@@ -68,6 +72,7 @@ tests:
           - lib/libpythia8lhapdf6.so
           - share/Pythia8/examples/Makefile
           - share/Pythia8/examples/Makefile.inc
+          - etc/conda/env_vars.d/pythia8.json
         not_exists:
           - share/Pythia8/htmldoc
           - share/Pythia8/pdfdoc
@@ -102,6 +107,7 @@ tests:
         - cxx-compiler
         - lhapdf >=6.2
         - fastjet-cxx
+        - fastjet-cxx-devel
         - hepmc2
         - hepmc3
         - make
