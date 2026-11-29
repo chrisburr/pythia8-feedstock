@@ -96,7 +96,7 @@ if [[ -z "${CXX:-}" ]]; then
 fi
 
 "$CXX" main101.cc -o main101 $(pythia8-config --cxxflags --ldflags)
-./main101 &> main101_output.txt || ./main101
+./main101 &> main101_output.txt || { cat main101_output.txt; exit 1; }
 
 # Exit early under emulation
 if [[ "${build_platform}" != "${target_platform}" ]]; then
@@ -112,7 +112,7 @@ make clean
 lhapdf install cteq6l1 &> /dev/null
 
 "$CXX" main161.cc -o main161 $CXXFLAGS $LDFLAGS -lpythia8 -lfastjet
-./main161 -c main161.cmnd -i w+_production_lhc_0.lhe -o histout161.dat &> main161_output.txt || ./main161 main161.cmnd w+_production_lhc_0.lhe histout161.dat
+./main161 -c main161.cmnd -i w+_production_lhc_0.lhe -o histout161.dat &> main161_output.txt || { cat main161_output.txt; exit 1; }
 
 echo -e "\n# Test example main201 that uses the LHAPDF library extension"
 make clean
@@ -124,31 +124,31 @@ lhapdf install NNPDF31_nnlo_as_0118_luxqed &> /dev/null
 sed -i "s|../share|$(readlink -f $PREFIX/share)|g" main201.cc
 
 "$CXX" main201.cc -o main201 $(pythia8-config --cxxflags --ldflags)
-./main201 &> main201_output.txt || ./main201
+./main201 &> main201_output.txt || { cat main201_output.txt; exit 1; }
 
 echo -e "\n# Test example main212 that uses the FastJet library extension"
 make clean
 
 "$CXX" main212.cc -o main212 $(pythia8-config --cxxflags --ldflags) -lpythia8 -lfastjet
-./main212 &> main212_output.txt || ./main212
+./main212 &> main212_output.txt || { cat main212_output.txt; exit 1; }
 
 echo -e "\n# Test example that use the HepMC2 and HepMC3 extensions"
 "$CXX" main131.cc -o main131 $(pythia8-config --cxxflags --ldflags) -lpythia8 -lHepMC3
-./main131 &> main131_output.txt || ./main131
+./main131 &> main131_output.txt || { cat main131_output.txt; exit 1; }
 test -f main131.hepmc
 
 "$CXX" main132.cc -o main132 $(pythia8-config --cxxflags --ldflags) -lpythia8 -lHepMC3
-./main132 -c main132.cmnd -o main132.hepmc &> main132_output.txt || ./main132 main132.cmnd main132.hepmc
+./main132 -c main132.cmnd -o main132.hepmc &> main132_output.txt || { cat main132_output.txt; exit 1; }
 test -f main132.hepmc
 
 "$CXX" main133.cc -o main133 $(pythia8-config --cxxflags --ldflags) -lpythia8 -lHepMC3
-./main133 -c main133.cmnd -o main133.hepmc &> main133_output.txt || ./main133 main133.cmnd main133.hepmc
+./main133 -c main133.cmnd -o main133.hepmc &> main133_output.txt || { cat main133_output.txt; exit 1; }
 test -f main133.hepmc
 
 "$CXX" main134.cc -o main134 $(pythia8-config --cxxflags --ldflags) -lpythia8 -lHepMC3
-./main134 -c main134.cmnd -o main134.hepmc &> main134_output.txt || ./main134 main134.cmnd main134.hepmc
+./main134 -c main134.cmnd -o main134.hepmc &> main134_output.txt || { cat main134_output.txt; exit 1; }
 test -f main134.hepmc
 
 "$CXX" main135.cc -o main135 $(pythia8-config --cxxflags --ldflags) -lpythia8 -lHepMC3
-./main135 &> main135_output.txt || ./main135
+./main135 &> main135_output.txt || { cat main135_output.txt; exit 1; }
 test -f main135.hepmc
