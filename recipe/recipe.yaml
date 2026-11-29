@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  file_version: "8316"
+  file_version: "8318"
   version: ${{ file_version[0] + "." + file_version[1:] }}
   build: 0
 
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://gitlab.com/Pythia8/releases/-/archive/pythia${{ file_version }}/releases-pythia${{ file_version }}.tar.gz
-  sha256: 7a4070b146de629a21745ec274443a81acd72434a141f72b67751ba89a70cee8
+  sha256: a7fe2c2343b911376b1590b71a0125dd562aac267daa5c75d61cf6f7a77fe515
 
 build:
   # Prioritize builds with a higher microarch level.
