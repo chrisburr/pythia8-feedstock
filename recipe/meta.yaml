@@ -22,9 +22,9 @@ build:
   number: {{ build + 300 }}    # [unix and x86_64 and microarch_level == 3]
   skip: true  # [win]
   run_exports:
-    # https://abi-laboratory.pro/?view=timeline&l=root
-    - pythia8 >={{ version }},<{{ version.split('.')[0] }}.{{ (version.split('.')[1][0]|int) + 1 }}00.0a0
-    # Can't use pin_subpackage as X.Y.Z is written as X.YZ
+    # Every 8.3xx release can break the ABI and libpythia8.so has no
+    # versioned SONAME, so pin to the release that was built against (#76)
+    - {{ pin_subpackage('pythia8', max_pin='x.x') }}
 
 requirements:
   build:
